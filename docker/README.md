@@ -128,9 +128,8 @@ Prerequisites: Docker and Docker Compose.
 
 ```bash
 
-git clone https://github.com/subeydaosman-hub/docker-learning.git
-
-cd docker-learning/flask-redis
+git clone https://github.com/subeydaosman-hub/devops-learning.git
+cd devops-learning/docker/flask-redis
 
 docker compose up --build -d --scale web=3
 
@@ -205,5 +204,13 @@ horizontal scaling and Nginx load balancing.
 
 ![My DevOps Journey](flask-redis/screenshots/about.png)
 
+## Challenges and Solutions
 
+- Dockerfile naming: Fixed build errors caused by files being saved as Dockerfile.txt instead of Dockerfile.
+- Container networking: Used Docker service names to enable communication between Flask and databases.
+- Port conflicts: Removed direct Flask port mappings when scaling and used Nginx as the entry point.
+- Data persistence: Configured a named Redis volume and verified that visit counts survived container recreation.
+- Load balancing: Checked container logs to confirm requests were distributed across three Flask instances.
+- Image optimisation: Used multistage builds to reduce image disk usage by approximately 17.5%.
 
+These challenges helped me develop practical troubleshooting and debugging skills.
