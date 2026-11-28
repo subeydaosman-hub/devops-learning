@@ -1,5 +1,9 @@
+x-common: &common
+  restart: unless-stopped
+
 services:
   web:
+    <<: *common
     build: .
     environment:
       REDIS_HOST: redis
@@ -8,11 +12,13 @@ services:
       - redis
 
   redis:
+    <<: *common
     build: ./redis
     volumes:
       - redis-data:/data
 
   nginx:
+    <<: *common
     image: nginx:latest
     ports:
       - "5002:5002"
